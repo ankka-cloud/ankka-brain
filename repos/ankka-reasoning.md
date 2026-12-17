@@ -18,26 +18,25 @@ the act, the record of which run wrote a record, and the tools a run writes thro
 
 ## Status
 - Stage: released; spec 002 (the process layer) built and merged to `main` in seven phases
-  (PRs #7, #9, #10, #12, #13, #14; the last merged 2026-10-22). The feature is built; a release
-  (0.2.0) is owed and not yet tagged
-- As of: 2026-10-22
-- Current release: 0.1.1 (2026-10-06; the belief and market layers). The process layer is in no
-  release yet; the next tag publishes four libraries and the service with it
+  (PRs #7 to #14 of the old repository) and released in 0.2.0
+- As of: 2026-12-17
+- Current release: `v0.2.0` (2026-12-17), the first to carry the process layer, and the first from
+  `ankka-cloud`
 - Visibility: public
 
 ## Where it lives
-- Repo: github.com/thinkmorestupidless/ankka-reasoning
-- Local: ~/Documents/projects/thinkmorestupidless/ankka-reasoning
-- Publishes: documentation to `https://reasoning.ankka.cloud/` (GitHub Pages, from `main`). On a `v*` tag, by `release.yml`: `ankka-reasoning-{graph,belief,market,process}_3` to Maven Central, the image `ghcr.io/thinkmorestupidless/ankka-reasoning`, the plugin to ankka-marketplace, and a release page with the service descriptor, the sink descriptor and blueprint attached
+- Repo: github.com/ankka-cloud/ankka-reasoning
+- Local: ~/Documents/projects/thinkmorestupidless/ankka-cloud/ankka-reasoning
+- Publishes: documentation to `https://reasoning.ankka.cloud/` (GitHub Pages, from a release tag). On a `v*` tag, by `release.yml`: `ankka-reasoning-{graph,belief,market,process}_3` to `maven.ankka.cloud`, the image `ghcr.io/ankka-cloud/ankka-reasoning`, the plugin to ankka-marketplace, and a release page with the service descriptor, the sink descriptor and blueprint attached
 - Runs: on a laptop (`just up`, `just run`), and once on the local kind installation as project
   `reasoning` (release 0.1.1, 2026-10-07; the process layer not yet). Never on a cloud installation
 
 ## Depends on / depended on by
-- **An ankka application** (Scala 3.9.0), pinned to **ankka 0.12.0** from Maven Central:
+- **An ankka application** (Scala 3.9.0), pinned to **ankka 0.21.0** from `maven.ankka.cloud`:
   entities, graph consumers, views, endpoints, `ankka-agent` (blueprints, runs, the test
   providers), `ankka-auth-oidc` and the test kits.
 - **Runs beside ankka's graph sink** in **ankka-contrib's image
-  `ankka-graph-sink-neo4j:0.1.0`** (`linux/amd64` only; emulated on Apple silicon), over one
+  `ankka-graph-sink-neo4j:0.2.0`** (`linux/amd64` only; emulated on Apple silicon), over one
   compacted delta topic the project declares. Bound by `ankka.graph-delta.v1`: whole state, one
   writing entity per element, plain property values. Nothing of ankka-flow is pinned.
 - **Live only**: Anthropic's model and TypeSafe AI's Jev through ankka's providers, from
@@ -87,6 +86,7 @@ the act, the record of which run wrote a record, and the tools a run writes thro
   lessons as rules and names nothing from it.
 
 ## Recent moves
+- 2026-12-17: moved to the `ankka-cloud` organisation as a fresh import, without its history (decision 0014).
 - 2026-10-21: phase 7 of spec 002 opened as a pull request: `just seed golden-set`,
   `just measure-golden-set`, five new pages (the process layer, run a blueprint, the appraiser,
   the golden set, live) with the service's real replies captured by a suite, every sink page

@@ -12,20 +12,19 @@ release when it is ready. A new integration is a new module here, not a new repo
 
 ## Status
 - Stage: released
-- As of: 2026-10-10
-- Current release: `v0.1.0` (2026-10-08)
+- As of: 2026-12-17
+- Current release: `v0.2.0` (2026-12-17)
 - Visibility: public
 
 ## Where it lives
-- Repo: github.com/thinkmorestupidless/ankka-contrib
-- Local: ~/Documents/projects/thinkmorestupidless/ankka-contrib
-- Publishes, on a `v*` tag: Maven Central `com.thinkmorestupidless:ankka-contrib-neo4j-graph-store_3`;
-  image `ghcr.io/thinkmorestupidless/ankka-graph-sink-neo4j`. The signed bundle is uploaded to the
-  Central Portal the way ankka's is
+- Repo: github.com/ankka-cloud/ankka-contrib
+- Local: ~/Documents/projects/thinkmorestupidless/ankka-cloud/ankka-contrib
+- Publishes, on a `v*` tag: `maven.ankka.cloud` `cloud.ankka:ankka-contrib-neo4j-graph-store_3`;
+  image `ghcr.io/ankka-cloud/ankka-graph-sink-neo4j`
 - Runs: the image deploys into any ankka project as an ordinary service, with `"database": "none"`
 
 ## Depends on / depended on by
-- **Consumes `ankka`** at 0.11.0 from Maven Central: the SDK and the graph sink module
+- **Consumes `ankka`** at 0.21.0 from `maven.ankka.cloud`: the SDK and the graph sink module
   (`ankka-graph-sink`), whose rules are the platform's and are documented at
   `docs.ankka.cloud/deploy/graph-sink`.
 - **Gives** a `GraphStore` over Neo4j 5.26 or later (merge statements, version guard, placeholder
@@ -33,7 +32,7 @@ release when it is ready. A new integration is a new module here, not a new repo
   `ANKKA_GRAPH_SINK_*` and `NEO4J_*` variables.
 - **Took over from `ankka-flow`** the Neo4j sink: ankka-flow's README says its capabilities are
   ankka's and the Neo4j sink is ankka-contrib's.
-- Nothing in the family pins it yet.
+- **Pinned by `ankka-reasoning`**: the sink image, 0.2.0.
 
 ## Read first
 1. `README.md`: the module table, the sink in a service of your own and as the image, the variables.
@@ -47,9 +46,11 @@ release when it is ready. A new integration is a new module here, not a new repo
 
 ## Open questions
 - 2026-10-10: no `CLAUDE.md` and no `docs/`; the README is the whole documentation.
-- 2026-10-10: nothing in the family pins it; ankka-reasoning still names ankka-flow's merge sink.
+- 2026-12-17: the sink image is `linux/amd64` only, so it is emulated on Apple silicon. One local run of
+  ankka-reasoning's suite timed out waiting for it; not seen again in eight runs.
 
 ## Recent moves
+- 2026-12-17: moved to the `ankka-cloud` organisation as a fresh import, without its history (decision 0014).
 - 2026-10-08: `v0.1.0`. Release uploads the signed bundle to the Central Portal as ankka's does.
 - 2026-10-08: built against ankka 0.11.0, the release that ships the graph sink module.
 - 2026-10-08: the Neo4j graph store and the sink image moved here from ankka.

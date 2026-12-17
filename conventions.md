@@ -115,11 +115,11 @@ Rules that go with the table:
   and `🤖 Generated with [Claude Code](https://claude.com/claude-code)` at the end of a PR body an
   agent wrote.
 - The template, the hook and these rules are the defaults of every application started from
-  ankka's templates (`ankka init`, `sbt new thinkmorestupidless/ankka.g8`), not only the family's
+  ankka's templates (`ankka init`, `sbt new ankka-cloud/ankka.g8`), not only the family's
   own repositories.
 
 ## Common policies
-- **The policies people outside read are kept once, in `thinkmorestupidless/.github`
+- **The policies people outside read are kept once, in `ankka-cloud/.github`
   (2026-12-06).** `SECURITY.md`, `CONTRIBUTING.md` and the bug and feature issue forms there are
   shown by GitHub on every public repository of the account that has no file of the same name. A
   repository carries its own only where its scope or commands differ (ankka does, for both); a

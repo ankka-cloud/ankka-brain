@@ -26,7 +26,7 @@ mechanisms) are in `ankka-brain-private/glossary.md`.
 - **sidecar**: the runtime image beside a process-hosted service; also hosts wasm. Protocol version 1.2.
 - **control plane**: records organizations, projects and services; authorizes; projects desired state into one `AnkkaService` per service. Itself an ankka application.
 - **operator**: reconciles `AnkkaService` resources into namespace contents. Not an ankka application.
-- **AnkkaService, asvc**: the CRD, `ankka.thinkmorestupidless.com/v1alpha1`.
+- **AnkkaService, asvc**: the CRD, `ankka.cloud/v1alpha1`.
 - **organization ⊃ project ⊃ service**: the tenancy model. A project is namespace `ankka-<project>` with its own CNPG cluster.
 - **owner, member, platform-admin**: the roles. **deploy token**: `ankka_<id>_<secret>`, an ordinary member.
 - **quota**: projects, services, instances per organization; reserve-first.
@@ -44,7 +44,7 @@ mechanisms) are in `ankka-brain-private/glossary.md`.
 - **commit after the write, `OffsetFirstObserved`**: offsets commit only after the sink has written elsewhere.
 - **built-in streamlet**: `builtin/<name>`, logic inside the sidecar, no process container. First: `neo4j-merge-sink`.
 - **graph delta**: `ankka.graph-delta.v1`, node, edge or tombstone with a version.
-- **AnkkaFlow, aflow**: ankka-flow's CRD, `flow.ankka.thinkmorestupidless.com/v1alpha1`.
+- **AnkkaFlow, aflow**: ankka-flow's CRD, `flow.ankka.cloud/v1alpha1`.
 - **Akka line, Pekko line**: cloudflow's frozen `0.1.0` and its `master`.
 
 ## Constraint solving

@@ -15,8 +15,8 @@
 - Visibility: <!-- public / private -->
 
 ## Where it lives
-- Repo: <!-- github.com/thinkmorestupidless/<repo> -->
-- Local: <!-- ~/Documents/projects/thinkmorestupidless/<repo> -->
+- Repo: <!-- github.com/ankka-cloud/<repo> -->
+- Local: <!-- ~/Documents/projects/thinkmorestupidless/ankka-cloud/<repo> -->
 - Publishes: <!-- artifacts, images, packages, with coordinates -->
 - Runs: <!-- where it is deployed, if anything -->
 

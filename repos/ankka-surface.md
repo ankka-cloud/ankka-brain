@@ -14,22 +14,22 @@ extracted after its first consumer carries that consumer's assumptions (`DECISIO
 
 ## Status
 - Stage: released
-- As of: 2026-12-06
-- Current release: `v0.1.0` (2026-11-28)
+- As of: 2026-12-17
+- Current release: `v0.2.0` (2026-12-17)
 - Visibility: public
 
 ## Where it lives
-- Repo: github.com/thinkmorestupidless/ankka-surface
-- Local: ~/Documents/projects/thinkmorestupidless/ankka-surface
-- Publishes, on a `v*` tag: Maven Central `com.thinkmorestupidless:ankka-surface_3` (`surface/`);
+- Repo: github.com/ankka-cloud/ankka-surface
+- Local: ~/Documents/projects/thinkmorestupidless/ankka-cloud/ankka-surface
+- Publishes, on a `v*` tag: `maven.ankka.cloud` `cloud.ankka:ankka-surface_3` (`surface/`);
   npm `ankka-surface` (`device/`); the `ankka-surface` plugin to `ankka-marketplace`
 - Documentation: `docs/`, built by ankka's docs tool, `surface.ankka.cloud`
 - Runs: nowhere of its own; a consumer registers its components in its own service
 
 ## Depends on / depended on by
-- **Consumes `ankka`** at 0.16.3 from Maven Central: `ankka-{sdk,runtime,http}` (`V.ankka` in
+- **Consumes `ankka`** at 0.21.0 from `maven.ankka.cloud`: `ankka-{sdk,runtime,http}` (`V.ankka` in
   `project/Dependencies.scala`; `-Dankka.version=<v>` overrides it for a local build).
-- **Consumes ankka's docs tool** at tag `v0.18.0` (`tools/docs/pyproject.toml`).
+- **Consumes ankka's docs tool** at tag `v0.21.0` (`tools/docs/pyproject.toml`).
 - **Gives** the entity, a view of its rows, the endpoint that serves and streams them, the
   interpreter seam and the vocabulary a consumer declares; and the device model and calls. Both
   halves build against one contract, `specs/001-surface/contracts/surface-http.md`.
@@ -51,9 +51,12 @@ extracted after its first consumer carries that consumer's assumptions (`DECISIO
 - Two toolchains in one repository: sbt for `surface/`, npm for `device/`, released by one tag.
 
 ## Open questions
-- 2026-12-06: pins ankka 0.16.3 while the family's other libraries are on 0.18.0.
+- 2026-12-17: ankka derives a route's description where the route is written, so an endpoint with many
+  routes can pass the JVM's 64 KB limit on one method. `SurfaceEndpoint` did, on 0.21.0; it now derives
+  each shape once, in its companion. The general fix belongs to ankka.
 
 ## Recent moves
+- 2026-12-17: moved to the `ankka-cloud` organisation as a fresh import, without its history (decision 0014).
 - 2026-11-28: `v0.1.0`, the first release: the library, the device package and the plugin.
 - 2026-11-28: documentation takes the library from Maven Central and npm (#5).
 - 2026-11-13: decisions 0001 and 0002; specs 001 (surface) and 002 (hear and focus).

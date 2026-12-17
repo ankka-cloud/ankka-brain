@@ -23,17 +23,17 @@ render and execute split and the `flow` CLI stayed.
 ## Status
 - Stage: released; version two (feature 009, engine streamlets) released
 - As of: 2026-11-24
-- Current release: `v0.6.0` (2026-11-24), version two's first. `v0.5.0` was version one's last
+- Current release: `v0.7.0` (2026-12-17), the first from `ankka-cloud`. `v0.6.0` (2026-11-24) was version two's first. `v0.5.0` was version one's last
 - Visibility: public
 
 ## Where it lives
-- Repo: github.com/thinkmorestupidless/ankka-flow
-- Local: ~/Documents/projects/thinkmorestupidless/ankka-flow
-- Publishes, from version two: Maven Central `ankka-flow-descriptor_3`,
+- Repo: github.com/ankka-cloud/ankka-flow
+- Local: ~/Documents/projects/thinkmorestupidless/ankka-cloud/ankka-flow
+- Publishes, from version two: `maven.ankka.cloud` `ankka-flow-descriptor_3`,
   `ankka-flow-pekko-streams_3`, `ankka-flow-flink`, `ankka-flow-flink-testkit`; GHCR images
   `ankka-flow-operator`, `sample-cart-cleaner`, `sample-cart-counter`; the native `flow` binaries
   and the shared Homebrew tap's formula; the Claude Code plugin `ankka-flow` (four skills) pushed
-  into `thinkmorestupidless/ankka-marketplace`; docs at flow.ankka.cloud
+  into `ankka-cloud/ankka-marketplace`; docs at flow.ankka.cloud
 - Runs: any Kubernetes cluster with Kafka, the Apache Flink Kubernetes Operator and an object store
   for Flink's state; proven on k3s and kind
 
@@ -42,7 +42,7 @@ render and execute split and the `flow` CLI stayed.
   `ankka = "<project>/<name>"`, checks it against the project's declared contracts
   (`flow verify --ankka-topics`), and reaches it as a registered machine the project grants. ankka
   needed no change for it.
-- **Consumes ankka's docs tool** at tag `v0.18.0` (`tools/docs/pyproject.toml`, `uv.lock`).
+- **Consumes ankka's docs tool** at tag `v0.20.1` (`tools/docs/pyproject.toml`, `uv.lock`).
 - **Runs over the Flink Kubernetes Operator** (1.16.1, Flink 2.2.1), installed first; ankka-flow's
   operator renders a `FlinkDeployment` for each Flink streamlet.
 - **Descends from `cloudflow`**: blueprint verification, JSON contracts by schema name,
@@ -77,6 +77,7 @@ render and execute split and the `flow` CLI stayed.
 ## Open questions
 
 ## Recent moves
+- 2026-12-17: moved to the `ankka-cloud` organisation as a fresh import, without its history (decision 0014).
 - 2026-11-23: CI on ankka's pattern (#21): pull requests only, `main` protected with checks up to date,
   a filter coverage check, the k3s suite nightly (`cluster.yml`), the site published by a release;
   every Scala warning an error (#22).

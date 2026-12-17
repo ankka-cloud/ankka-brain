@@ -8,8 +8,9 @@ Kubernetes and Terraform secret names) is installation-specific and lives in
 *As of 2026-10-10.*
 
 ## Accounts and organizations
-- GitHub org `thinkmorestupidless`. CODEOWNERS `@thinkmorestupidless`.
-- Maven Central namespace `com.thinkmorestupidless`, via Central Portal (`sbt ci-release`, `sonaBundle`). No snapshot entitlement.
+- GitHub organisation `ankka-cloud` (Free plan) for the repositories that have moved (decision 0014); the rest are under `thinkmorestupidless`.
+- Maven: group `cloud.ankka` on `https://maven.ankka.cloud`, which is GitHub Pages over `ankka-cloud/maven`. Maven Central is off until a repository sets the variable `PUBLISH_TO_CENTRAL`. The old namespace `com.thinkmorestupidless` stays on Central at what it last held.
+- Releases push to other repositories as the organisation's GitHub App `ankka-release`; each repository's `release-access.yml` checks that it may.
 - PyPI, npm, crates.io: trusted publishing from GitHub environments `pypi`, `npm`, `crates-io`.
 
 ## Public hostnames
@@ -19,19 +20,22 @@ Kubernetes and Terraform secret names) is installation-specific and lives in
 | `flow.ankka.cloud` | ankka-flow docs | GitHub Pages |
 | `satisfactory.ankka.cloud` | satisfactory docs | GitHub Pages |
 | `reasoning.ankka.cloud` | ankka-reasoning docs | GitHub Pages |
+| `surface.ankka.cloud` | ankka-surface docs | GitHub Pages |
+| `maven.ankka.cloud` | the Maven repository | GitHub Pages |
 | `www.ankka.cloud`, `api.ankka.cloud`, `auth.ankka.cloud`, `<service>-<project>.ankka.cloud` | the hosted product, its control plane, its realm, its services | the hosted installation; see the private brain |
 | `127.0.0.1.sslip.io:8443` | local kind installation | laptop |
 
 ## Registries and packages
 | Where | What | Written by |
 |---|---|---|
-| `ghcr.io/thinkmorestupidless/*` | public images: ankka-operator, ankka-controlplane, ankka-sidecar, ankka-console, sample-shopping-cart, ankka-reasoning, ankka-graph-sink-neo4j, ankka-flow-sidecar, ankka-flow-operator, ankka-flow samples, cloudflow-operator | each repo's release job via `GITHUB_TOKEN`. A new package is private until made public by hand once |
-| Maven Central `com.thinkmorestupidless` | ankka-{core,sdk,runtime,http,agent,testkit,controlplane-api}_3; satisfactory-{protocol,model-spi,client}, ankka-satisfactory (first published at 0.2.0, 2026-12-02); ankka-reasoning-{graph,belief,market}_3; ankka-contrib-neo4j-graph-store_3 | ankka, satisfactory, ankka-reasoning, ankka-contrib |
+| `ghcr.io/ankka-cloud/*` | public images: ankka-operator, ankka-controlplane, ankka-sidecar, ankka-console, sample-shopping-cart, ankka-reasoning, ankka-graph-sink-neo4j, ankka-flow-operator, ankka-flow samples. `cloudflow-operator` stays at `ghcr.io/thinkmorestupidless` | each repo's release job via `GITHUB_TOKEN`. A new package is private until made public by hand once |
+| `https://maven.ankka.cloud`, group `cloud.ankka` | ankka's libraries; ankka-flow-{descriptor,pekko-streams}_3, ankka-flow-flink, ankka-flow-flink-testkit; ankka-contrib-neo4j-graph-store_3; ankka-reasoning-{graph,belief,market,process}_3; ankka-surface_3 | ankka, ankka-flow, ankka-contrib, ankka-reasoning, ankka-surface |
+| Maven Central `com.thinkmorestupidless` | ankka up to 0.20.0; satisfactory-{protocol,model-spi,client}, ankka-satisfactory; the libraries above at their releases before the move | ankka-satisfaction, ankka-predictions |
 | GitHub Packages `maven.pkg.github.com/thinkmorestupidless/cloudflow` | `com.lightbend.cloudflow` 0.1.0 only | cloudflow |
 | PyPI | `ankka`, `ankka-flow` | ankka, ankka-flow |
-| npm | `ankka`, `ankka-console` | ankka |
+| npm | `ankka`, `ankka-console`, `ankka-surface` | ankka, ankka-surface |
 | crates.io | `ankka` | ankka |
-| Homebrew `thinkmorestupidless/tap` | `ankka` CLI | subtree from ankka |
+| Homebrew `ankka-cloud/tap` | `ankka` CLI | subtree from ankka |
 | GitHub releases on ankka | native CLI tarballs per platform, JVM zip | ankka |
 
 An installation may mirror the public images into a registry of its own so clusters pull with
@@ -43,7 +47,7 @@ From ankka's components: `flux-system`, `ankka-auth`, `cert-manager`, `ankka-gat
 `envoy-gateway-system`.
 
 ## Secret names (never values)
-- GitHub Actions, public repos: `PGP_SECRET`, `PGP_PASSPHRASE`, `SONATYPE_USERNAME`, `SONATYPE_PASSWORD`, `TEMPLATE_REPO_TOKEN`, `MARKETPLACE_REPO_TOKEN`, `GITHUB_TOKEN`.
+- GitHub Actions, public repos: `PGP_SECRET`, `PGP_PASSPHRASE`, `RELEASE_APP_PRIVATE_KEY` and the variable `RELEASE_APP_CLIENT_ID`, the organisation's, given to each repository that releases; `GITHUB_TOKEN`. Under `thinkmorestupidless`: `SONATYPE_USERNAME`, `SONATYPE_PASSWORD`, `MARKETPLACE_REPO_TOKEN` as before.
 - Laptop: `~/.ankka/config.json`, `~/.ankka/credentials.json`, `~/.ankka/local-ca.crt`; per-repo `.env` files, gitignored; env `ANTHROPIC_API_KEY`, `TYPESAFE_API_KEY`.
 - The secret names ankka's own components create are in its manifests; an installation's extra ones are in the private brain.
 

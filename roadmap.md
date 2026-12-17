@@ -11,12 +11,13 @@ members' chains (the hosted product going live, the installations, the downstrea
 
 | Repo | Released | Branch in flight | Pins ankka |
 |---|---|---|---|
-| ankka | v0.9.1 | `018-judgments`, 36 of 37 tasks | |
-| ankka-flow | v0.6.0 | version two released (2026-11-24) | none |
+| ankka | v0.21.0 (2026-12-17) | see `repos/ankka.md` | |
+| ankka-flow | v0.7.0 (2026-12-17) | none | none |
 | cloudflow | v0.1.0 (Akka line) | none | none |
 | ankka-satisfaction | v0.1.0 | `architecture-diagram` | 0.7.1 snapshot |
-| ankka-reasoning | 0.1.1 | `002-process-layer`, all seven phases merged to `main` (2026-10-22), release 0.2.0 owed | 0.12.0; ankka-contrib's sink image 0.1.0 (no ankka-flow) |
-| ankka-contrib | v0.1.0 (2026-10-08) | none | 0.11.0 |
+| ankka-reasoning | v0.2.0 (2026-12-17) | none | 0.21.0; ankka-contrib's sink image 0.2.0 |
+| ankka-contrib | v0.2.0 (2026-12-17) | none | 0.21.0 |
+| ankka-surface | v0.2.0 (2026-12-17) | none | 0.21.0 |
 | ankka-predictions | unreleased | `main` only; specs 004 to 006 drafted (2026-10-22) | not yet pinned |
 
 Known to be behind as of 2026-10-10: ankka is at v0.11.0 with specs 038 to 048 merged or in pull

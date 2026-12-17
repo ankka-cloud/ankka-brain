@@ -8,7 +8,7 @@ involve a private repo are in `ankka-brain-private/reuse-map.md`.
 | Asset | Source of truth | Used by | Mechanism |
 |---|---|---|---|
 | Docs tool `ankka-docs` | `ankka/tools/docs` | ankka, ankka-flow, ankka-satisfaction, ankka-reasoning | git dependency in each `tools/docs/pyproject.toml` |
-| Claude Code marketplace | `thinkmorestupidless/ankka-marketplace` | ankka, ankka-flow, ankka-satisfaction, ankka-reasoning | each release job replaces only `plugins/<project>/` |
+| Claude Code marketplace | `ankka-cloud/ankka-marketplace` | ankka, ankka-flow, ankka-reasoning, ankka-surface | each release job replaces only `plugins/<project>/` |
 | `.scalafmt.conf` | `ankka/.scalafmt.conf` | every JVM repo | copied by hand |
 | `.githooks/pre-commit` | ankka | every JVM repo | copied by hand |
 | Pekko version line | `ankka/project/Dependencies.scala` | cloudflow, ankka-flow | mirrored by hand |

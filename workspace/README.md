@@ -8,13 +8,13 @@ import them.
 ## Install
 
 ```bash
-cd ~/Documents/projects/thinkmorestupidless     # or wherever the checkouts are siblings
-git clone git@github.com:thinkmorestupidless/ankka-brain.git
+cd ~/Documents/projects/thinkmorestupidless/ankka-cloud     # or wherever the checkouts are siblings
+git clone git@github.com:ankka-cloud/ankka-brain.git
 cp ankka-brain/workspace/CLAUDE.md CLAUDE.md
 ```
 
-Then clone the family repos beside it: `ankka`, `ankka-flow`, `cloudflow`, `ankka-satisfaction`,
-`ankka-reasoning`, `ankka-contrib`. The file's imports are relative to its own location, so the
+Then clone the family repos beside it: `ankka`, `ankka-flow`, `ankka-reasoning`, `ankka-contrib`,
+`ankka-surface`. The file's imports are relative to its own location, so the
 directory name of the brain must stay `ankka-brain`.
 
 Those with access to the private repos also clone `ankka-brain-private` beside it and copy its

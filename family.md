@@ -20,6 +20,13 @@ are mapped in `ankka-brain-private`, a sibling checkout for those with access, w
 every file here rather than repeating it. A public repo may name a private one; it never carries
 its content, its values or its status.
 
+## Where the repositories are
+Since 2026-12-17 the platform and what is built beside it live in the GitHub organisation
+`ankka-cloud`, under Maven group `cloud.ankka`, packages `ankka.*` and Kubernetes group `ankka.cloud`
+(decision 0014): ankka, ankka-flow, ankka-contrib, ankka-reasoning, ankka-surface and this brain. The
+others are still under `thinkmorestupidless` and still build against ankka's old coordinates, the last of
+which is 0.20.0 on Maven Central; moving one to ankka 0.21.0 is a change of group and package names.
+
 ## Roles
 
 | Repo | Is | Relationship to ankka |
@@ -48,17 +55,17 @@ one owned by another company. Their names, pins and status are in the private br
 |---|---|---|---|---|
 | ankka-satisfaction | ankka | `ankka-{sdk,runtime,http,agent,testkit}` | 0.18.0 (v0.2.0, 2026-12-02) | `V.ankka` in project/Dependencies.scala |
 | ankka-satisfaction | ankka | docs tool `ankka-docs` | branch `shared-docs-tool` | git dependency in tools/docs/pyproject.toml |
-| ankka-flow | ankka | docs tool `ankka-docs` | tag `v0.18.0` | git dependency in tools/docs/pyproject.toml |
-| ankka-reasoning | ankka | docs tool `ankka-docs` | branch `main` | git dependency in tools/docs/pyproject.toml |
-| ankka-satisfaction, ankka-flow, ankka-reasoning | ankka-marketplace | one plugin directory each | n/a | release job pushes `plugins/<project>/` |
-| ankka-reasoning | ankka, ankka-contrib | SDK and runtime; the Neo4j graph sink image | ankka 0.12.0; sink image 0.1.0 | `V.ankka` and `sinkImage` in `project/Dependencies.scala`; moved from ankka-flow's merge sink 2026-10-18, pins nothing of ankka-flow |
-| ankka-contrib | ankka | `ankka-sdk` and the graph sink module | 0.11.0 | Maven Central; released on its own cadence against a published ankka |
+| ankka-flow | ankka | docs tool `ankka-docs` | tag `v0.20.1` | git dependency in tools/docs/pyproject.toml |
+| ankka-reasoning | ankka | docs tool `ankka-docs` | tag `v0.21.0` | git dependency in tools/docs/pyproject.toml |
+| ankka-flow, ankka-reasoning, ankka-surface | ankka-marketplace | one plugin directory each | n/a | release job pushes `plugins/<project>/`; ankka-satisfaction's pushes to the old marketplace until it moves to ankka 0.21.0 |
+| ankka-reasoning | ankka, ankka-contrib | SDK and runtime; the Neo4j graph sink image | ankka 0.21.0; sink image 0.2.0 | `V.ankka` and `sinkImage` in `project/Dependencies.scala`; moved from ankka-flow's merge sink 2026-10-18, pins nothing of ankka-flow |
+| ankka-contrib | ankka | `ankka-sdk` and the graph sink module | 0.21.0 (v0.2.0, 2026-12-17) | `maven.ankka.cloud`; released on its own cadence against a published ankka |
 | ankka-papercast | ankka | `ankka-{sdk,runtime,http,agent,testkit}` from the template; the spec-kit extensions | 0.14.2 | `ankkaVersion` in build.sbt and `runtime` in service.json; Maven Central |
 | ankka-predictions | ankka | `ankka-core` for the domains; the SDK and testkit for the components | 0.18.0 (v0.3.0, 2026-11-19) | `V.ankka` in `project/Dependencies.scala`, Maven Central |
 | ankka-bus | ankka | `ankka-{sdk,runtime,http,testkit}` from the template; the spec-kit extensions | 0.18.0 | `ankkaVersion` in build.sbt and `runtime` in service.json; Maven Central |
 | ankka-bus | ankka-satisfaction | `satisfactory-client`; a `dial-a-ride` model in its catalog | not yet; the model does not exist | waits on an ankka-satisfaction release on a current ankka |
-| ankka-surface | ankka | `ankka-{sdk,runtime,http}` | 0.16.3 (v0.1.0, 2026-11-28) | `V.ankka` in `project/Dependencies.scala`, Maven Central |
-| ankka-surface | ankka | docs tool `ankka-docs` | tag `v0.18.0` | git dependency in tools/docs/pyproject.toml |
+| ankka-surface | ankka | `ankka-{sdk,runtime,http}` | 0.21.0 (v0.2.0, 2026-12-17) | `V.ankka` in `project/Dependencies.scala`, `maven.ankka.cloud` |
+| ankka-surface | ankka | docs tool `ankka-docs` | tag `v0.21.0` | git dependency in tools/docs/pyproject.toml |
 
 One pin is out of policy today: ankka-satisfaction on a snapshot and a branch. See `roadmap.md`. The
 private members' pins, including the installation tag and the hosted product's version, are in the
@@ -72,7 +79,7 @@ leaves the line in part (decision 0013): its Pekko Streams SDK is on it, at Pekk
 1.13.1; its Flink modules are on Flink's own line.
 
 ## Where each kind of thing lives
-- Public documentation: each repo's `docs/`, built by ankka's docs tool, published to `docs.ankka.cloud`, `flow.ankka.cloud`, `satisfactory.ankka.cloud`, `reasoning.ankka.cloud`.
+- Public documentation: each repo's `docs/`, built by ankka's docs tool, published to `docs.ankka.cloud`, `flow.ankka.cloud`, `satisfactory.ankka.cloud`, `reasoning.ankka.cloud`, `surface.ankka.cloud`.
 - Internal design treatments: in the private infrastructure repo, never in a public repo. The private brain says where.
 - Feature specs: `specs/NNN-name/` in the repo the feature lands in (spec-kit).
 - Installation-specific values: never in a public repo; the private brain maps them.
