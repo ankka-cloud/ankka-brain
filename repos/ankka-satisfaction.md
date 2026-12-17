@@ -1,7 +1,7 @@
 # ankka-satisfaction
 
 The repository is `ankka-satisfaction`; the product it holds is `satisfactory`, and its artifacts,
-images, configuration prefix and documentation host keep that name. This brain names the repository
+images, configuration prefix keep that name; its documentation is at `satisfaction.ankka.cloud`. This brain names the repository
 when it means the repository and the product when it means the product.
 
 ## One-liner
@@ -21,27 +21,24 @@ applied to Akka.
 
 ## Status
 - Stage: released; phases 0 to 4 of the build order implemented, 110 of 111 tasks done
-- As of: 2026-09-30
-- Current release: `v0.1.0` (tag at commit 7ca2768, 2026-09-29)
+- As of: 2026-12-17
+- Current release: `v0.2.0` (2026-12-02), made before the move; nothing released from `ankka-cloud` yet
 - Visibility: public
 
 ## Where it lives
-- Repo: github.com/thinkmorestupidless/ankka-satisfaction (renamed from `satisfactory` on 2026-10-19; the old URL redirects). The product, its artifacts, images, config prefix and docs host keep the name `satisfactory`
-- Local: ~/Documents/projects/thinkmorestupidless/satisfactory
-- Publishes: `com.thinkmorestupidless` artifacts `satisfactory-protocol`, `satisfactory-model-spi`,
-  `satisfactory-client`, `ankka-satisfactory` via `sbt ci-release`; images `satisfactory-api`,
-  `satisfactory-solver`; docs at satisfactory.ankka.cloud (GitHub Pages); Claude Code plugin
-  `satisfactory` pushed into `thinkmorestupidless/ankka-marketplace` on `v*` tags
+- Repo: github.com/ankka-cloud/ankka-satisfaction. The product, its artifacts, images and config prefix keep the name `satisfactory`; the documentation host does not
+- Local: ~/Documents/projects/thinkmorestupidless/ankka-cloud/ankka-satisfaction
+- Publishes, on a `v*` tag: `maven.ankka.cloud` `cloud.ankka` artifacts `satisfactory-protocol`, `satisfactory-model-spi`,
+  `satisfactory-client`, `ankka-satisfactory`; images `satisfactory-api`,
+  `satisfactory-solver`; docs at satisfaction.ankka.cloud (GitHub Pages); Claude Code plugin
+  `satisfactory` pushed into `ankka-cloud/ankka-marketplace`
 - Runs: any ankka installation, as project `satisfactory` with services `api` (exposed, 3 x
   `small`) and `solver` (3 x `large`, one slot each). Not deployed on a hosted installation as of 2026-09-30
 
 ## Depends on / depended on by
-- **Consumes `ankka`** libraries `ankka-{sdk,runtime,http,agent,testkit}`. Pinned to a locally
-  published snapshot `0.7.1+28-ed931dc0+20260928-1802-SNAPSHOT` in `project/Dependencies.scala`
-  because it needs ankka feature 014 (certificate-authenticated databases, mutual TLS, commit
-  0c2abd6) which 0.7.1 predates. Verified 2026-09-30: that branch was squash-merged as ankka
-  PR #27 with an identical tree and is in v0.8.0, v0.9.0 and v0.9.1. Repin to v0.9.1.
-- **Consumes ankka's docs tool** from the `shared-docs-tool` branch of ankka, not a tag.
+- **Consumes `ankka`** libraries `ankka-{sdk,runtime,http,agent,testkit}` at 0.21.0 from
+  `maven.ankka.cloud` (`V.ankka` in `project/Dependencies.scala`).
+- **Consumes ankka's docs tool** at tag `v0.21.0` (`tools/docs/pyproject.toml`).
 - **Asks of ankka**, in the order it will hurt (`DESIGN.md` §8, `notes/ankka-requests.md`):
   run-to-completion workloads (`AnkkaJob`) plus machine credentials; a larger instance type;
   autoscaling on queue depth; SSE `id:` frames; body limits and gzip in one place; more than two
@@ -69,7 +66,6 @@ applied to Akka.
 - Docs pages tell no history (no feature numbers, no "decided on"); samples are included from tested code.
 
 ## Open questions
-- 2026-09-30: `V.ankka` snapshot pin is stale; v0.8.0 or later carries what it waits for.
 - 2026-09-30: T070 open, tier 5 deploy on a local ankka; a local kind cluster would switch the kubectl context away from the production cluster.
 - 2026-09-30: Envoy's default 15 s route timeout cuts SSE streams through the gateway; ankka's operator does not yet override it on the `HTTPRoute`.
 - 2026-09-30: V5 (gateway idle timeout, gzip through the gateway) and V6 (hour-long solve keeps heartbeats on `large`) unverified.
@@ -78,6 +74,7 @@ applied to Akka.
 - 2026-09-30: `spec.md` still says `Status: Draft` although implemented.
 
 ## Recent moves
+- 2026-12-17: moved to `ankka-cloud` with a fresh history, on ankka 0.21.0, with the `dial-a-ride` model (old PR #10) and design-build 0.2.0 (old PR #9). A pull request now runs the whole test suite.
 - 2026-12-02: v0.2.0 tagged on ankka 0.18.0 (PRs #7 and #8 merged), the first release to publish anything but the plugin: the release page with both descriptors, `satisfactory-api` and `satisfactory-solver` 0.2.0 on ghcr.io (pullable anonymously), and the four libraries on Maven Central.
 - 2026-12-01: PR #8 open: the family's release workflow (release page, four libraries to Maven Central, two images to ghcr.io, marketplace). Found the same day: `v0.1.0` and `v0.1.1` published only the Claude Code plugin; nothing of satisfactory is on Maven Central or ghcr.io yet, whatever "Publishes" above and `infrastructure.md` say. The first tag after #7 and #8 needs the four publishing secrets set on the repository.
 - 2026-12-01: PR #6 merged (`2893b69`): spec-kit's bdd, review and design-build extensions, the PR template and the commit-msg hook. PR #7 open: `V.ankka` to 0.18.0 and the docs tool to the `v0.18.0` tag, every suite passing; ankka's own SSE heartbeat is set behind satisfactory's. Spec 002, a `dial-a-ride` model for ankka-bus, is written on local branch `002-dial-a-ride` (unpushed).

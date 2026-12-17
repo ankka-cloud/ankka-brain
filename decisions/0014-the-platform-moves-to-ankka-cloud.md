@@ -4,10 +4,10 @@
 Accepted 2026-12-15
 
 ## Repos affected
-- ankka, ankka-flow, ankka-contrib, ankka-reasoning, ankka-surface and this brain: in the GitHub
+- ankka, ankka-flow, ankka-contrib, ankka-reasoning, ankka-surface, ankka-satisfaction and this brain: in the GitHub
   organisation `ankka-cloud` since 2026-12-17. Work on them belongs there; the repositories they came
   from take no more changes.
-- ankka-satisfaction, ankka-predictions, ankka-papercast, ankka-bus: where they were. Each takes the new
+- ankka-predictions, ankka-papercast, ankka-bus: where they were. Each takes the new
   coordinates when it next moves to a newer ankka.
 - cloudflow: stays where it is, for its existing consumers.
 

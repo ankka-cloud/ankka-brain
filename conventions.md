@@ -139,9 +139,9 @@ Rules that go with the table:
   before this date; each now takes changes by pull request only (no approval count), administrators
   included, with no force push and no deletion, and requires the checks its pull requests always
   report, on a head up to date with `main`: `build` and `features` (ankka-reasoning,
-  ankka-predictions), `build` (ankka-contrib), `scala`, `device` and `commits` (ankka-surface),
-  `service`, `web` and `features` (voice), `preset` (speckit-bdd). ankka-satisfaction and
-  voice-website have no check that runs on every pull request, so none is required there. A check
+  ankka-predictions, and ankka-satisfaction since 2026-12-17), `build` (ankka-contrib), `scala`, `device` and `commits` (ankka-surface),
+  `service`, `web` and `features` (voice), `preset` (speckit-bdd). voice-website
+  has no check that runs on every pull request, so none is required there. A check
   from a path-filtered workflow or with a matrix value in its name is never required: the first
   would hold a pull request that does not run it, the second breaks when the matrix moves.
   cloudflow and the repositories produced from ankka are not protected: the release workflow

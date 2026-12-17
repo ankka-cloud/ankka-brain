@@ -8,13 +8,14 @@ The private repositories have the same board in `ankka-brain-private/repos/READM
 | [ankka](ankka.md) | the platform | released, active daily | v0.21.0 (2026-12-17) | n/a | 2026-12-17 | public |
 | [ankka-flow](ankka-flow.md) | streaming pipelines of engine streamlets (Pekko Streams, Flink) | released; version two (feature 009) released | v0.7.0 (2026-12-17) | none (runs beside) | 2026-12-17 | public |
 | [cloudflow](cloudflow.md) | Cloudflow fork | maintenance, frozen | v0.1.0 (Akka line) | none | 2026-09-20 | public |
-| [ankka-satisfaction](ankka-satisfaction.md) | constraint solving on ankka (product `satisfactory`) | released | v0.2.0 (2026-12-02) | 0.18.0 | 2026-12-02 | public |
+| [ankka-satisfaction](ankka-satisfaction.md) | constraint solving on ankka (product `satisfactory`) | released | v0.2.0 (2026-12-02) | 0.21.0 on main (v0.2.0 at 0.18.0) | 2026-12-17 | public |
 | [ankka-reasoning](ankka-reasoning.md) | reasoning graph on ankka | released | v0.2.0 (2026-12-17) | ankka 0.21.0; ankka-contrib sink image 0.2.0 | 2026-12-17 | public |
 | [ankka-contrib](ankka-contrib.md) | integrations on ankka's SDK | released | v0.2.0 (2026-12-17) | 0.21.0 | 2026-12-17 | public |
 | [ankka-papercast](ankka-papercast.md) | a podcast of the scientific literature, built on camera for the videos | designing, spec 001 written | unreleased | 0.14.2 | 2026-10-30 | public by decision; private until made public |
 | [ankka-predictions](ankka-predictions.md) | a prediction market's domain as libraries | released; specs 004 to 006 built | v0.3.0 (2026-11-19) | 0.18.0 | 2026-11-19 | public by decision; private until the consumer's pages are out |
 | [ankka-bus](ankka-bus.md) | a bus service shaped by the trips people ask for; demonstrates ankka with satisfactory | designing, spec 001 written | unreleased | 0.18.0 | 2026-12-01 | public by decision; private until made public |
 | [ankka-surface](ankka-surface.md) | what a person last asked for, held on the server for every device; a library and a device package | released | v0.2.0 (2026-12-17) | 0.21.0 | 2026-12-17 | public |
+| [ankka-videos](ankka-videos.md) | the video tutorials' scripts, plans, picture sources and tools | building | none, by design | recorded against 0.20.0 | 2026-12-15 | public |
 
 The rows are as of the date in their last
 column and are known to be behind.
@@ -26,7 +27,7 @@ Owned by the family but produced from `ankka` by subtree push on release; never 
 |---|---|
 | `ankka-cloud/ankka.g8` | `ankka/ankka.g8` |
 | `ankka-cloud/ankka-action` | `ankka/action` |
-| `ankka-cloud/ankka-marketplace` | `ankka/marketplace`, plus `plugins/<project>/` pushed by ankka-flow, ankka-reasoning and ankka-surface releases; ankka-satisfaction's still pushes to `thinkmorestupidless/ankka-marketplace` |
+| `ankka-cloud/ankka-marketplace` | `ankka/marketplace`, plus `plugins/<project>/` pushed by ankka-flow, ankka-reasoning, ankka-surface and ankka-satisfaction releases |
 | `ankka-cloud/maven` | the release files every Scala library publishes, served at `https://maven.ankka.cloud` |
 | `ankka-cloud/homebrew-tap` | `ankka/homebrew` |
 

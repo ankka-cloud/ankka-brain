@@ -14,7 +14,7 @@ members' chains (the hosted product going live, the installations, the downstrea
 | ankka | v0.21.0 (2026-12-17) | see `repos/ankka.md` | |
 | ankka-flow | v0.7.0 (2026-12-17) | none | none |
 | cloudflow | v0.1.0 (Akka line) | none | none |
-| ankka-satisfaction | v0.1.0 | `architecture-diagram` | 0.7.1 snapshot |
+| ankka-satisfaction | v0.2.0 (2026-12-02) | none | 0.21.0 on `main` |
 | ankka-reasoning | v0.2.0 (2026-12-17) | none | 0.21.0; ankka-contrib's sink image 0.2.0 |
 | ankka-contrib | v0.2.0 (2026-12-17) | none | 0.21.0 |
 | ankka-surface | v0.2.0 (2026-12-17) | none | 0.21.0 |
@@ -25,11 +25,10 @@ requests. Refresh the rows above when touched.
 
 ## Chains: what waits on what
 
-**Getting ankka-satisfaction back on releases**
-1. Repin `V.ankka` to v0.9.1 or later. Verified 2026-09-30: commit 0c2abd6 reached main by squash as PR #27 and is in v0.8.0 onward.
-2. Repin the docs tool to `ankka@main` or a tag instead of the `shared-docs-tool` branch, which is not an ancestor of main.
-3. Run tier 5 (T070) against a local kind ankka, then decide whether satisfactory deploys on a hosted installation.
-4. Phase 5 (dedicated pods, bring-your-own model) waits on ankka growing `AnkkaJob` and machine credentials. ankka has no spec for it yet; satisfactory suggested `specs/008-jobs`.
+**ankka-satisfaction**
+1. Release it from `ankka-cloud`, on ankka 0.21.0: the first release with the `dial-a-ride` model, which ankka-bus waits for.
+2. Run tier 5 (T070) against a local kind ankka, then decide whether satisfactory deploys on a hosted installation.
+3. Phase 5 (dedicated pods, bring-your-own model) waits on ankka growing `AnkkaJob` and machine credentials. ankka has no spec for it yet; satisfactory suggested `specs/008-jobs`.
 
 **Finishing ankka 018 and cutting v0.10.0**
 1. T036 release gate: full awake test run, `JevProviderLiveSuite` with a live key, quickstart by hand.
