@@ -103,7 +103,10 @@ Rules that go with the table:
   reason after a colon). Spec-kit task commits name their tasks in a `Tasks: T037, T038` footer.
   Before this date messages were sentence-case statements ("Feature 009: ...", "Tasks: T037"); do
   not rewrite history to match. `.githooks/commit-msg` refuses anything else (`just hooks`);
-  Dependabot and Scala Steward are configured to `build(deps)`.
+  Dependabot and Scala Steward are configured to `build(deps)`, but Dependabot's description
+  always starts `Bump`, a capital no setting removes. A repo that runs the hook in CI (a `commits`
+  job, ankka-surface first) skips Dependabot's pull requests, and whoever merges one retitles it
+  `build(deps): bump ...` under 72 characters.
 - **The PR title is the same header**, since it becomes `main`'s commit: `feat(057): short
   description`. The spec number is the scope, not a prefix of its own.
 - **The PR body follows `.github/pull_request_template.md`**: Why, What changed, Left out, How it
