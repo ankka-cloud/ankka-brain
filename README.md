@@ -15,6 +15,7 @@ The public family, as of 2026-10-10:
 | [ankka-satisfaction](repos/ankka-satisfaction.md) | constraint solving as a service, built on ankka; the product is `satisfactory` |
 | [ankka-reasoning](repos/ankka-reasoning.md) | a reasoning graph, built on ankka |
 | [ankka-contrib](repos/ankka-contrib.md) | integrations on ankka's SDK that are not the platform's |
+| [ankka-gcp](repos/ankka-gcp.md) | the cloud provider for Google Cloud, beside the operator |
 | [ankka-predictions](repos/ankka-predictions.md) | a prediction market's domain as libraries on ankka-core; the module that runs it is private |
 | [ankka-videos](repos/ankka-videos.md) | the working files for the video tutorials about ankka |
 

@@ -24,7 +24,7 @@ its content, its values or its status.
 Since 2026-12-17 the platform and what is built beside it live in the GitHub organisation
 `ankka-cloud`, under Maven group `cloud.ankka`, packages `ankka.*` and Kubernetes group `ankka.cloud`
 (decision 0014): ankka, ankka-flow, ankka-contrib, ankka-reasoning, ankka-surface,
-ankka-satisfaction, ankka-videos and this brain. The
+ankka-satisfaction, ankka-videos, ankka-gcp (created there 2026-12-19) and this brain. The
 others are still under `thinkmorestupidless` and still build against ankka's old coordinates, the last of
 which is 0.20.0 on Maven Central; moving one to ankka 0.21.0 is a change of group and package names.
 
@@ -42,6 +42,7 @@ which is 0.20.0 on Maven Central; moving one to ankka 0.21.0 is a change of grou
 | ankka-predictions | two libraries on ankka-core | a prediction market's exchange and markets domains and their components, composed by a private module owned by another company; the first family library whose consumer is outside the family |
 | ankka-bus | an ankka application, a demonstration | a bus service whose routes follow the trips people ask for, planned by satisfactory; the reason for ankka-satisfaction's `dial-a-ride` model |
 | ankka-surface | a layer on ankka's SDK, a library | the representation of what a person last asked for, as an event sourced entity every device renders and steers; a Scala library and a TypeScript device package, composed by products |
+| ankka-gcp | the cloud provider for Google Cloud | a process beside the operator that fulfils the `CloudResource` requests ankka defines, in an installation's Google Cloud project; holds the owner-equivalent power the operator must not; not an ankka application |
 | ankka-videos | the video tutorials' working files | scripts, plans, picture sources and tools for the videos about ankka; nothing builds against it and no tag publishes it |
 
 The control plane inside `ankka` is itself an ankka application. The operator deliberately is not.
@@ -62,6 +63,7 @@ one owned by another company. Their names, pins and status are in the private br
 | ankka-flow, ankka-reasoning, ankka-surface, ankka-satisfaction | ankka-marketplace | one plugin directory each | n/a | release job pushes `plugins/<project>/`; ankka-satisfaction's is `plugins/satisfactory/`, from its next release |
 | ankka-reasoning | ankka, ankka-contrib | SDK and runtime; the Neo4j graph sink image | ankka 0.21.0; sink image 0.2.0 | `V.ankka` and `sinkImage` in `project/Dependencies.scala`; moved from ankka-flow's merge sink 2026-10-18, pins nothing of ankka-flow |
 | ankka-contrib | ankka | `ankka-sdk` and the graph sink module | 0.21.0 (v0.2.0, 2026-12-17) | `maven.ankka.cloud`; released on its own cadence against a published ankka |
+| ankka-gcp | ankka | the cloud provider contract: `CloudResource`, the six request kinds, the `cloud-provider` component, `features/cloud-provider/` | 0.21.0, named only; nothing consumed yet | `V.ankka` in `project/Dependencies.scala`; ankka's `crd` module is not published, so how the types are consumed is spec 001's to decide |
 | ankka-papercast | ankka | `ankka-{sdk,runtime,http,agent,testkit}` from the template; the spec-kit extensions | 0.14.2 | `ankkaVersion` in build.sbt and `runtime` in service.json; Maven Central |
 | ankka-predictions | ankka | `ankka-core` for the domains; the SDK and testkit for the components | 0.18.0 (v0.3.0, 2026-11-19) | `V.ankka` in `project/Dependencies.scala`, Maven Central |
 | ankka-bus | ankka | `ankka-{sdk,runtime,http,testkit}` from the template; the spec-kit extensions | 0.18.0 | `ankkaVersion` in build.sbt and `runtime` in service.json; Maven Central |
