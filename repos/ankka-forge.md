@@ -36,8 +36,8 @@ agent hosted on ankka can write a working ankka service.
   `application` and `application-proving-<epoch>`
 
 ## Depends on / depended on by
-- **The core is an ankka application** (Scala 3.9.0), `ankkaVersion` in `core/build.sbt`: 0.9.1 on
-  `main` (#1, 2026-12-20), 0.22.0 in #3. `ankka-{sdk,runtime,http,agent,controlplane-api}`
+- **The core is an ankka application** (Scala 3.9.0), `ankkaVersion` in `core/build.sbt`: 0.21.0
+  from `maven.ankka.cloud` on `main` (#1, 2026-12-20), 0.22.0 in #3. `ankka-{sdk,runtime,http,agent,controlplane-api}`
   and the testkit; it is a client of the control plane's HTTP API.
 - **The application template** (`application-template/`) is ankka's TypeScript project template
   plus the fixed parts in `forge/` on `main` and in #1. In #3 it is ankka's Rust project template
