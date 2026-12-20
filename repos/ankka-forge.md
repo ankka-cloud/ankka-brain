@@ -37,7 +37,7 @@ agent hosted on ankka can write a working ankka service.
 
 ## Depends on / depended on by
 - **The core is an ankka application** (Scala 3.9.0), `ankkaVersion` in `core/build.sbt`: 0.9.1 on
-  `main`, 0.21.0 from `maven.ankka.cloud` in #1, 0.22.0 in #3. `ankka-{sdk,runtime,http,agent,controlplane-api}`
+  `main` (#1, 2026-12-20), 0.22.0 in #3. `ankka-{sdk,runtime,http,agent,controlplane-api}`
   and the testkit; it is a client of the control plane's HTTP API.
 - **The application template** (`application-template/`) is ankka's TypeScript project template
   plus the fixed parts in `forge/` on `main` and in #1. In #3 it is ankka's Rust project template
@@ -72,8 +72,11 @@ agent hosted on ankka can write a working ankka service.
   crate.
 - From #3 a person's token is verified by the platform beside the application, not in its process.
   Each route is served at its own path for people and under `/_forge/call` for the core.
-- No `Justfile`, no `CLAUDE.md`, no scalafmt hook and no release job yet: it predates the family's
-  conventions and has not been brought to them.
+- `main` is protected since 2026-12-20 (pull requests only, squash-merged, `core`,
+  `application-template` and `commits` required on a head up to date with it); #4 makes CI build
+  pull requests only and adds the `commits` job, the hook and the pull request template.
+- No `Justfile`, no `CLAUDE.md`, no scalafmt hook, no Dependabot and no release job yet: it predates
+  the family's conventions and has not been brought to them.
 
 ## Open questions
 - 2026-12-20: the Rust application (#3) has not run on an installation. Untried: the
@@ -93,7 +96,8 @@ agent hosted on ankka can write a working ankka service.
 ## Recent moves
 - 2026-12-20: made public in `ankka-cloud` as a fresh import without history (decision 0014), with
   an Apache 2.0 licence; #1 moves it to ankka 0.21.0 and deletes its copy of the Anthropic
-  provider; #2 rewrites the README and adds the process diagram; #3 moves it to ankka 0.22.0 and
+  provider (merged); #2 rewrites the README and adds the process diagram, merged into the branch
+  after it had merged and so not on `main`, landed again as #5; #3 moves it to ankka 0.22.0 and
   makes the application a Rust process (spec 002).
 - 2026-10-02: documentation tree checked by ankka's docs tool.
 - 2026-10-01: repository created with the core, the template, the docs, the plugin and spec 001.
