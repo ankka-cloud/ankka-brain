@@ -15,7 +15,7 @@ The private repositories have the same board in `ankka-brain-private/repos/READM
 | [ankka-predictions](ankka-predictions.md) | a prediction market's domain as libraries | released; specs 004 to 006 built | v0.3.0 (2026-11-19) | 0.18.0 | 2026-11-19 | public by decision; private until the consumer's pages are out |
 | [ankka-bus](ankka-bus.md) | a bus service shaped by the trips people ask for; demonstrates ankka with satisfactory | designing, spec 001 written | unreleased | 0.18.0 | 2026-12-01 | public by decision; private until made public |
 | [ankka-surface](ankka-surface.md) | what a person last asked for, held on the server for every device; a library and a device package | released | v0.2.0 (2026-12-17) | 0.21.0 | 2026-12-17 | public |
-| [ankka-gcp](ankka-gcp.md) | the cloud provider for Google Cloud: fulfils the operator's cloud requests | designing; scaffold only, spec 001 not written | unreleased | 0.21.0 (the contract, named only) | 2026-12-19 | public |
+| [ankka-gcp](ankka-gcp.md) | the cloud provider for Google Cloud: fulfils the operator's cloud requests | building; spec 001 merged, the nightly green | unreleased | 0.21.0 (the contract, vendored) | 2026-12-20 | public |
 | [ankka-videos](ankka-videos.md) | the video tutorials' scripts, plans, picture sources and tools | building | none, by design | recorded against 0.20.0 | 2026-12-15 | public |
 
 The rows are as of the date in their last

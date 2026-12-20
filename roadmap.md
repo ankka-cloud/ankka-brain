@@ -18,7 +18,7 @@ members' chains (the hosted product going live, the installations, the downstrea
 | ankka-reasoning | v0.2.0 (2026-12-17) | none | 0.21.0; ankka-contrib's sink image 0.2.0 |
 | ankka-contrib | v0.2.0 (2026-12-17) | none | 0.21.0 |
 | ankka-surface | v0.2.0 (2026-12-17) | none | 0.21.0 |
-| ankka-gcp | unreleased | `main` only; spec 001 not written (2026-12-19) | 0.21.0, the contract only |
+| ankka-gcp | unreleased | spec 001 merged, the nightly green on `main`; the first tag is next (2026-12-20) | 0.21.0, the contract, vendored |
 | ankka-predictions | unreleased | `main` only; specs 004 to 006 drafted (2026-10-22) | not yet pinned |
 
 Known to be behind as of 2026-10-10: ankka is at v0.11.0 with specs 038 to 048 merged or in pull

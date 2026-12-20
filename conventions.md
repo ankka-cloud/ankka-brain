@@ -137,12 +137,12 @@ Rules that go with the table:
   repositories produced from ankka by subtree push send their reports to ankka.
 - **`main` is protected on every source repository (2026-12-06)**:
   ankka, ankka-flow, ankka-satisfaction, ankka-reasoning, ankka-contrib, ankka-predictions,
-  ankka-surface, speckit-bdd, voice, voice-website and the `.github` repository (pull requests only,
+  ankka-surface, ankka-gcp, speckit-bdd, voice, voice-website and the `.github` repository (pull requests only,
   no check). The eight after ankka-flow had no protection
   before this date; each now takes changes by pull request only (no approval count), administrators
   included, with no force push and no deletion, and requires the checks its pull requests always
   report, on a head up to date with `main`: `build` and `features` (ankka-reasoning,
-  ankka-predictions, and ankka-satisfaction since 2026-12-17), `build` (ankka-contrib), `scala`, `device` and `commits` (ankka-surface),
+  ankka-predictions, and ankka-satisfaction since 2026-12-17), `build` (ankka-contrib), `scala`, `device` and `commits` (ankka-surface), `build` (ankka-gcp, protected from its creation on 2026-12-19),
   `service`, `web` and `features` (voice), `preset` (speckit-bdd). voice-website
   has no check that runs on every pull request, so none is required there. A check
   from a path-filtered workflow or with a matrix value in its name is never required: the first
@@ -169,7 +169,10 @@ Rules that go with the table:
   can install.
 - Every compiler warning is an error (`-Werror`; `-Xlint:all -Werror` for Java), Scaladoc exempt.
 - A push to a pull request cancels the run it supersedes (`concurrency`, grouped by pull request).
-- CI never holds a cloud credential except the keyless release identity on tag builds.
+- CI never holds a cloud credential except the keyless release identity on tag builds, and
+  ankka-gcp's nightly run, which signs in to a dedicated test project by Workload Identity
+  Federation with no key, never on a pull request (2026-12-19). What names such a project is a
+  repository secret, not a variable: GitHub prints a step's environment in its public log.
 
 ## Release
 - Push a `v*` tag. Only a tag publishes anything. The workflow refuses a dirty tree or a version
