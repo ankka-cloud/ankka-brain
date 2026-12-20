@@ -23,16 +23,18 @@ agent hosted on ankka can write a working ankka service.
   quickstart's user stories, the journey log and risks 2 to 5. Spec 002, the application in Rust:
   merged as #3, 21 of 27 tasks; the open six are its runs on an installation)
 - As of: 2026-12-20
-- Current release: unreleased; no tag
+- Current release: v0.1.0 (2026-12-20)
 - Visibility: public since 2026-12-20
 
 ## Where it lives
 - Repo: github.com/ankka-cloud/ankka-forge
 - Local: ~/Documents/projects/thinkmorestupidless/ankka-cloud/ankka-forge
-- Publishes: nothing yet. #6 adds the release: a `v*` tag makes the release page, pushes the core's
-  image to `ghcr.io/ankka-cloud/ankka-forge` with its descriptor attached to the page, pushes
-  `plugin/` (two skills, `ankka-forge` and `ankka-forge-operate`) to ankka-marketplace, and
-  publishes the docs to `forge.ankka.cloud`
+- Publishes, on a `v*` tag: the release page with the core's descriptor attached; the core's image
+  to `ghcr.io/ankka-cloud/ankka-forge` (public); `plugin/` (two skills, `ankka-forge` and
+  `ankka-forge-operate`) to ankka-marketplace; the docs to GitHub Pages, served at
+  `ankka-cloud.github.io/ankka-forge` until `forge.ankka.cloud` is moved to it (the old private
+  `thinkmorestupidless/ankka-forge` still claims the domain, and its DNS record points at
+  `thinkmorestupidless.github.io`)
 - Runs: nowhere public. An instance is three services in one ankka project: `forge` (the core),
   `application` and `application-proving-<epoch>`
 
@@ -46,7 +48,7 @@ agent hosted on ankka can write a working ankka service.
   upgrade.
 - **The Builder's guidance** is ankka's skills and pages for the application's language, from the
   tag `ankka-v<version>` of ankka-marketplace (`tools/fetch-guidance.sh`): Rust, at 0.22.0.
-- **The docs tool** at tag `v0.22.0`; from #6 the docs job is the tool's too.
+- **The docs tool** at tag `v0.22.0`; the docs job is the tool's too.
 - Writes one GitHub repository per instance, the application's. Needs from outside the family:
   GitHub, an OIDC identity provider with two roles and a client, an Anthropic API key for the core
   and one for the application.
@@ -96,6 +98,6 @@ agent hosted on ankka can write a working ankka service.
   provider (merged); #2 rewrites the README and adds the process diagram, merged into the branch
   after it had merged and so not on `main`, landed again as #5; #3 moves it to ankka 0.22.0 and
   makes the application a Rust process (spec 002); #4 makes CI build pull requests only. All merged.
-  #6, open, adds the release.
+  #6 adds the release; v0.1.0 tagged the same day, every job green.
 - 2026-10-02: documentation tree checked by ankka's docs tool.
 - 2026-10-01: repository created with the core, the template, the docs, the plugin and spec 001.
