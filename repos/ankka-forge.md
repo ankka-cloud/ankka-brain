@@ -21,7 +21,7 @@ agent hosted on ankka can write a working ankka service.
 ## Status
 - Stage: building (spec 001: 82 of 97 tasks; the open ones are the on-installation runs of the
   quickstart's user stories, the journey log and risks 2 to 5. Spec 002, the application in Rust:
-  built in #3, 21 of 27 tasks; the open six are its runs on an installation)
+  merged as #3, 21 of 27 tasks; the open six are its runs on an installation)
 - As of: 2026-12-20
 - Current release: unreleased; no tag
 - Visibility: public since 2026-12-20
@@ -29,26 +29,24 @@ agent hosted on ankka can write a working ankka service.
 ## Where it lives
 - Repo: github.com/ankka-cloud/ankka-forge
 - Local: ~/Documents/projects/thinkmorestupidless/ankka-cloud/ankka-forge
-- Publishes: nothing by tag. `docs.yml` builds the site on every push to `main` and keeps it as the
-  run's `docs-site` artifact; there is no docs site. `plugin/` carries two skills, `ankka-forge`
-  and `ankka-forge-operate`, not yet pushed to ankka-marketplace
+- Publishes: nothing yet. #6 adds the release: a `v*` tag makes the release page, pushes the core's
+  image to `ghcr.io/ankka-cloud/ankka-forge` with its descriptor attached to the page, pushes
+  `plugin/` (two skills, `ankka-forge` and `ankka-forge-operate`) to ankka-marketplace, and
+  publishes the docs to `forge.ankka.cloud`
 - Runs: nowhere public. An instance is three services in one ankka project: `forge` (the core),
   `application` and `application-proving-<epoch>`
 
 ## Depends on / depended on by
-- **The core is an ankka application** (Scala 3.9.0), `ankkaVersion` in `core/build.sbt`: 0.21.0
-  from `maven.ankka.cloud` on `main` (#1, 2026-12-20), 0.22.0 in #3. `ankka-{sdk,runtime,http,agent,controlplane-api}`
-  and the testkit; it is a client of the control plane's HTTP API.
-- **The application template** (`application-template/`) is ankka's TypeScript project template
-  plus the fixed parts in `forge/` on `main` and in #1. In #3 it is ankka's Rust project template
+- **The core is an ankka application** (Scala 3.9.0), `ankkaVersion` in `core/build.sbt`: 0.22.0
+  from `maven.ankka.cloud`. `ankka-{sdk,runtime,http,agent,controlplane-api}` and the testkit; it is a client of the control plane's HTTP API.
+- **The application template** (`application-template/`) is ankka's Rust project template
   with the fixed parts as a protected crate, `forge`: `Cargo.toml` pins crate `ankka` 0.22.0 from
   crates.io, `rust-toolchain.toml` one compiler, and `service.json` the sidecar protocol (1.24,
   also `Descriptors.Protocol` in the core). `tools/render-template.sh` redoes it for a platform
   upgrade.
 - **The Builder's guidance** is ankka's skills and pages for the application's language, from the
-  tag `ankka-v<version>` of ankka-marketplace (`tools/fetch-guidance.sh`): Rust at 0.22.0 in #3.
-- **The docs tool** at tag `v0.21.0` (`v0.22.0` in #3); the docs job is the repository's own
-  (`extra.docs.kept.job: false`), because the tool's publishes a site.
+  tag `ankka-v<version>` of ankka-marketplace (`tools/fetch-guidance.sh`): Rust, at 0.22.0.
+- **The docs tool** at tag `v0.22.0`; from #6 the docs job is the tool's too.
 - Writes one GitHub repository per instance, the application's. Needs from outside the family:
   GitHub, an OIDC identity provider with two roles and a client, an Anthropic API key for the core
   and one for the application.
@@ -64,18 +62,17 @@ agent hosted on ankka can write a working ankka service.
 6. `docs/reference/limitations.md`: the honest list, with the numbers.
 
 ## Conventions specific to this repo
-- Two builds in one repo: `core/` with `sbt test`, `application-template/` with `npm ci && npm test`
-  (from #3, `cargo test --workspace`, and `--features slow` for the tests beside the sidecar).
-- The agent's tools accept only `src/**` and `test/**` of the application; `forge/`, the workflow
-  and the package list are protected, and the agent cannot add packages. From #3: `src/**` but
-  `src/main.rs`, and `tests/**`; the application has `ankka`, `serde` and `serde_json` and no other
+- Two builds in one repo: `core/` with `sbt test`, `application-template/` with
+  `cargo test --workspace`, and `--features slow` for the tests beside the sidecar.
+- The agent's tools accept only `src/**` but `src/main.rs`, and `tests/**`, of the application;
+  `forge/`, the workflow and the dependency list are protected. The application has `ankka`, `serde` and `serde_json` and no other
   crate.
-- From #3 a person's token is verified by the platform beside the application, not in its process.
+- A person's token is verified by the platform beside the application, not in its process.
   Each route is served at its own path for people and under `/_forge/call` for the core.
 - `main` is protected since 2026-12-20 (pull requests only, squash-merged, `core`,
-  `application-template` and `commits` required on a head up to date with it); #4 makes CI build
-  pull requests only and adds the `commits` job, the hook and the pull request template.
-- No `Justfile`, no `CLAUDE.md`, no scalafmt hook, no Dependabot and no release job yet: it predates
+  `application-template` and `commits` required on a head up to date with it). CI builds pull
+  requests only.
+- No `Justfile`, no `CLAUDE.md`, no scalafmt hook, no Dependabot and no Scala Steward yet: it predates
   the family's conventions and has not been brought to them.
 
 ## Open questions
@@ -98,6 +95,7 @@ agent hosted on ankka can write a working ankka service.
   an Apache 2.0 licence; #1 moves it to ankka 0.21.0 and deletes its copy of the Anthropic
   provider (merged); #2 rewrites the README and adds the process diagram, merged into the branch
   after it had merged and so not on `main`, landed again as #5; #3 moves it to ankka 0.22.0 and
-  makes the application a Rust process (spec 002).
+  makes the application a Rust process (spec 002); #4 makes CI build pull requests only. All merged.
+  #6, open, adds the release.
 - 2026-10-02: documentation tree checked by ankka's docs tool.
 - 2026-10-01: repository created with the core, the template, the docs, the plugin and spec 001.
