@@ -32,9 +32,7 @@ agent hosted on ankka can write a working ankka service.
 - Publishes, on a `v*` tag: the release page with the core's descriptor attached; the core's image
   to `ghcr.io/ankka-cloud/ankka-forge` (public); `plugin/` (two skills, `ankka-forge` and
   `ankka-forge-operate`) to ankka-marketplace; the docs to GitHub Pages, served at
-  `ankka-cloud.github.io/ankka-forge` until `forge.ankka.cloud` is moved to it (the old private
-  `thinkmorestupidless/ankka-forge` still claims the domain, and its DNS record points at
-  `thinkmorestupidless.github.io`)
+  `forge.ankka.cloud`
 - Runs: nowhere public. An instance is three services in one ankka project: `forge` (the core),
   `application` and `application-proving-<epoch>`
 

@@ -21,6 +21,7 @@ Kubernetes and Terraform secret names) is installation-specific and lives in
 | `satisfaction.ankka.cloud` | satisfactory docs | GitHub Pages |
 | `reasoning.ankka.cloud` | ankka-reasoning docs | GitHub Pages |
 | `surface.ankka.cloud` | ankka-surface docs | GitHub Pages |
+| `forge.ankka.cloud` | ankka-forge docs | GitHub Pages |
 | `maven.ankka.cloud` | the Maven repository | GitHub Pages |
 | `www.ankka.cloud`, `api.ankka.cloud`, `auth.ankka.cloud`, `<service>-<project>.ankka.cloud` | the hosted product, its control plane, its realm, its services | the hosted installation; see the private brain |
 | `127.0.0.1.sslip.io:8443` | local kind installation | laptop |

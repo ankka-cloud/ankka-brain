@@ -86,7 +86,7 @@ leaves the line in part (decision 0013): its Pekko Streams SDK is on it, at Pekk
 1.13.1; its Flink modules are on Flink's own line.
 
 ## Where each kind of thing lives
-- Public documentation: each repo's `docs/`, built by ankka's docs tool, published to `docs.ankka.cloud`, `flow.ankka.cloud`, `satisfaction.ankka.cloud`, `reasoning.ankka.cloud`, `surface.ankka.cloud`.
+- Public documentation: each repo's `docs/`, built by ankka's docs tool, published to `docs.ankka.cloud`, `flow.ankka.cloud`, `satisfaction.ankka.cloud`, `reasoning.ankka.cloud`, `surface.ankka.cloud`, `forge.ankka.cloud`.
 - Internal design treatments: in the private infrastructure repo, never in a public repo. The private brain says where.
 - Feature specs: `specs/NNN-name/` in the repo the feature lands in (spec-kit).
 - Installation-specific values: never in a public repo; the private brain maps them.
