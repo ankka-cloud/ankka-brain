@@ -28,7 +28,7 @@ Kubernetes and Terraform secret names) is installation-specific and lives in
 ## Registries and packages
 | Where | What | Written by |
 |---|---|---|
-| `ghcr.io/ankka-cloud/*` | public images: ankka-operator, ankka-controlplane, ankka-sidecar, ankka-console, sample-shopping-cart, ankka-reasoning, ankka-graph-sink-neo4j, ankka-flow-operator, ankka-flow samples. `cloudflow-operator` stays at `ghcr.io/thinkmorestupidless` | each repo's release job via `GITHUB_TOKEN`. A new package is private until made public by hand once |
+| `ghcr.io/ankka-cloud/*` | public images: ankka-operator, ankka-controlplane, ankka-sidecar, ankka-console, sample-shopping-cart, ankka-reasoning, ankka-forge, ankka-graph-sink-neo4j, ankka-flow-operator, ankka-flow samples. `cloudflow-operator` stays at `ghcr.io/thinkmorestupidless` | each repo's release job via `GITHUB_TOKEN`. A new package is private until made public by hand once |
 | `https://maven.ankka.cloud`, group `cloud.ankka` | ankka's libraries; ankka-flow-{descriptor,pekko-streams}_3, ankka-flow-flink, ankka-flow-flink-testkit; ankka-contrib-neo4j-graph-store_3; ankka-reasoning-{graph,belief,market,process}_3; ankka-surface_3 | ankka, ankka-flow, ankka-contrib, ankka-reasoning, ankka-surface |
 | Maven Central `com.thinkmorestupidless` | ankka up to 0.20.0; satisfactory-{protocol,model-spi,client} and ankka-satisfactory up to 0.2.0; the libraries above at their releases before the move | ankka-predictions |
 | GitHub Packages `maven.pkg.github.com/thinkmorestupidless/cloudflow` | `com.lightbend.cloudflow` 0.1.0 only | cloudflow |
